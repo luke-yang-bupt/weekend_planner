@@ -1,0 +1,13 @@
+# Android build
+android/.gradle/
+android/build/
+android/app/build/
+android/output/
+android/local.properties
+android/.idea/
+
+# macOS
+.DS_Store
+
+# Trae
+.trae/
