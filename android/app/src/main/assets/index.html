@@ -2,258 +2,1859 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>欢迎</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>周末去哪</title>
     <style>
+        :root {
+            --bg: #f5f1e8;
+            --panel: rgba(255, 255, 255, 0.84);
+            --panel-strong: #ffffff;
+            --text: #141414;
+            --muted: #6f6a62;
+            --line: rgba(20, 20, 20, 0.08);
+            --accent: #111111;
+            --accent-soft: #efe8dc;
+            --success: #2f6b52;
+            --danger: #a84b44;
+            --shadow: 0 20px 60px rgba(31, 25, 18, 0.08);
+            --radius-lg: 28px;
+            --radius-md: 22px;
+            --radius-sm: 16px;
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: radial-gradient(circle at top, #fffaf3 0%, var(--bg) 48%, #efe7db 100%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
         }
 
         body {
-            min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            color: #fff;
+        }
+
+        button, input, textarea {
+            font: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.88) 12%, rgba(255, 255, 255, 0.92) 100%);
+            box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.03), var(--shadow);
+            position: relative;
             overflow: hidden;
         }
 
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .star {
+        .app-shell::before {
+            content: "";
             position: absolute;
-            width: 2px;
-            height: 2px;
-            background: #fff;
-            border-radius: 50%;
-            animation: twinkle var(--duration) ease-in-out infinite alternate;
+            top: -80px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(17, 17, 17, 0.08) 0%, rgba(17, 17, 17, 0) 72%);
+            pointer-events: none;
         }
 
-        @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(1); }
-            100% { opacity: 1; transform: scale(1.3); }
+        .screen {
+            min-height: 100vh;
+            padding: calc(env(safe-area-inset-top, 0px) + 20px) 18px calc(env(safe-area-inset-bottom, 0px) + 112px);
+            position: relative;
         }
 
-        .container {
-            text-align: center;
-            z-index: 1;
-            padding: 2rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .logo {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 2rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 24px;
+        .topbar {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn, .ghost-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(20, 20, 20, 0.06);
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
-            animation: float 3s ease-in-out infinite;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
+        .step-chip, .soft-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(20, 20, 20, 0.05);
         }
 
-        h1 {
-            font-size: 3.5rem;
+        .hero {
+            padding: 10px 2px 2px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(17, 17, 17, 0.06);
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1, .page-title {
+            margin: 0;
+            letter-spacing: -0.04em;
+            line-height: 1.04;
+        }
+
+        .hero h1 {
+            font-size: 40px;
             font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 3s ease infinite;
+            margin-bottom: 12px;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% center; }
-            50% { background-position: 100% center; }
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        .subtitle {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 2.5rem;
-            max-width: 500px;
-            line-height: 1.8;
+        .hero p, .page-subtitle, .muted {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
         }
 
-        .btn-group {
+        .stack {
+            display: grid;
+            gap: 14px;
+        }
+
+        .section {
+            margin-top: 24px;
+        }
+
+        .section-header {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
         }
 
-        .btn {
-            padding: 0.85rem 2.2rem;
-            border-radius: 50px;
-            font-size: 1rem;
+        .section-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .section-note {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 28px rgba(25, 20, 12, 0.04);
+        }
+
+        .card-strong {
+            background: var(--panel-strong);
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
             font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+            color: var(--text);
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: #fff;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-outline:hover {
-            border-color: rgba(255, 255, 255, 0.7);
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .features {
-            display: flex;
-            gap: 2rem;
-            margin-top: 4rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            z-index: 1;
-            animation: fadeInUp 1s ease-out 0.3s both;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .text-input, .text-area {
+            width: 100%;
+            border: 1px solid rgba(20, 20, 20, 0.08);
             border-radius: 16px;
-            padding: 1.8rem;
-            width: 200px;
-            text-align: center;
-            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 14px 15px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .feature-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
+        .text-input:focus, .text-area:focus {
+            border-color: rgba(20, 20, 20, 0.28);
+            box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.05);
         }
 
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 0.8rem;
+        .text-area {
+            min-height: 92px;
+            resize: vertical;
         }
 
-        .feature-title {
-            font-size: 1rem;
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .choice-chip {
+            padding: 11px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.76);
+            border: 1px solid rgba(20, 20, 20, 0.08);
+            color: var(--muted);
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 0.4rem;
+            transition: all 0.2s ease;
         }
 
-        .feature-desc {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.5);
+        .choice-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 12px 22px rgba(17, 17, 17, 0.18);
+        }
+
+        .summary-card {
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, rgba(17, 17, 17, 0.94) 0%, rgba(32, 32, 32, 0.92) 100%);
+            color: #ffffff;
+        }
+
+        .summary-card .muted, .summary-card .section-note, .summary-card .soft-chip {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .summary-card .soft-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .metric {
+            padding: 12px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.56);
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .recommend-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .recommend-card.selected {
+            border-color: rgba(17, 17, 17, 0.22);
+            transform: translateY(-1px);
+            box-shadow: 0 18px 34px rgba(17, 17, 17, 0.1);
+        }
+
+        .recommend-card::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 5px;
+            background: linear-gradient(90deg, rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0));
+        }
+
+        .card-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .card-subtitle {
+            margin: 6px 0 0;
+            color: var(--muted);
             line-height: 1.5;
+            font-size: 14px;
         }
 
-        footer {
+        .radio-dot {
+            flex: 0 0 auto;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(20, 20, 20, 0.14);
+            margin-top: 2px;
+            position: relative;
+        }
+
+        .recommend-card.selected .radio-dot::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .list {
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: var(--muted);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .list li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            margin-top: 8px;
+            border-radius: 999px;
+            background: rgba(17, 17, 17, 0.24);
+            flex: 0 0 auto;
+        }
+
+        .secondary-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .text-button, .secondary-button {
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .secondary-button {
+            background: rgba(17, 17, 17, 0.06);
+            color: var(--text);
+        }
+
+        .text-button {
+            color: var(--muted);
+            padding-left: 0;
+        }
+
+        .notice-box {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 18px;
+            background: rgba(17, 17, 17, 0.04);
+        }
+
+        .spot-card.removed {
+            opacity: 0.46;
+        }
+
+        .spot-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .spot-meta {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(17, 17, 17, 0.06);
+            color: var(--muted);
+        }
+
+        .badge.must {
+            background: rgba(47, 107, 82, 0.12);
+            color: var(--success);
+        }
+
+        .badge.remove {
+            background: rgba(168, 75, 68, 0.12);
+            color: var(--danger);
+        }
+
+        .spot-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .mini-btn {
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(17, 17, 17, 0.05);
+            color: var(--muted);
+        }
+
+        .mini-btn.active {
+            background: rgba(17, 17, 17, 0.9);
+            color: #ffffff;
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 6px;
+            padding-left: 20px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            bottom: 8px;
+            left: 4px;
+            width: 2px;
+            background: rgba(17, 17, 17, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 14px 14px 14px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(20, 20, 20, 0.06);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -19px;
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.06);
+        }
+
+        .timeline-day {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .timeline-time {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc, .timeline-extra {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .reminder-card {
+            border-left: 4px solid rgba(17, 17, 17, 0.18);
+        }
+
+        .reminder-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .reminder-detail {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .floating-bar {
             position: fixed;
-            bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.85rem;
-            z-index: 1;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 100%;
+            max-width: 430px;
+            padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 18px);
+            background: linear-gradient(180deg, rgba(245, 241, 232, 0) 0%, rgba(245, 241, 232, 0.88) 24%, rgba(245, 241, 232, 0.98) 100%);
+            backdrop-filter: blur(18px);
         }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 2.2rem; }
-            .subtitle { font-size: 1rem; }
-            .features { gap: 1rem; }
-            .feature-card { width: 160px; padding: 1.2rem; }
+        .primary-button {
+            width: 100%;
+            min-height: 56px;
+            border-radius: 20px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 16px 28px rgba(17, 17, 17, 0.18);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.36;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .empty {
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px dashed rgba(20, 20, 20, 0.12);
+            color: var(--muted);
+            line-height: 1.6;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .recent-card {
+            display: block;
+            width: 100%;
+            text-align: left;
+        }
+
+        .plan-title {
+            margin: 0 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .plan-meta {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+            transform: translateX(-50%);
+            background: rgba(17, 17, 17, 0.92);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 12px;
+            white-space: nowrap;
+            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.2);
+        }
+
+        .inline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .share-box {
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #fff 0%, #f6efe2 100%);
+            border: 1px solid var(--line);
+        }
+
+        .share-link {
+            display: block;
+            margin-top: 8px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(17, 17, 17, 0.06);
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.5;
+            word-break: break-all;
+            text-decoration: none;
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inline-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="stars" id="stars"></div>
-
-    <div class="container">
-        <div class="logo">&#x1F680;</div>
-        <h1>欢迎来到这里</h1>
-        <p class="subtitle">探索无限可能，开启你的精彩旅程。<br>我们已经为你准备好了一切。</p>
-        <div class="btn-group">
-            <a href="#" class="btn btn-primary">开始探索</a>
-            <a href="#" class="btn btn-outline">了解更多</a>
-        </div>
+    <div class="app-shell">
+        <div id="app"></div>
     </div>
-
-    <div class="features">
-        <div class="feature-card">
-            <div class="feature-icon">&#x26A1;</div>
-            <div class="feature-title">极速体验</div>
-            <div class="feature-desc">流畅的交互体验</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">&#x1F3A8;</div>
-            <div class="feature-title">精美设计</div>
-            <div class="feature-desc">优雅的视觉呈现</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">&#x1F512;</div>
-            <div class="feature-title">安全可靠</div>
-            <div class="feature-desc">值得信赖的保障</div>
-        </div>
-    </div>
-
-    <footer>&copy; 2026 Welcome Page. All rights reserved.</footer>
-
     <script>
-        const starsContainer = document.getElementById('stars');
-        for (let i = 0; i < 80; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.setProperty('--duration', (1.5 + Math.random() * 3) + 's');
-            star.style.animationDelay = Math.random() * 3 + 's';
-            starsContainer.appendChild(star);
+        const STORAGE_KEYS = {
+            plans: "weekend-plans-v1",
+            shares: "weekend-shares-v1"
+        };
+
+        const inspirations = [
+            { label: "山野放空", preferences: ["自然风景", "轻度徒步"], companion: "情侣" },
+            { label: "城市逛吃", preferences: ["城市漫游", "美食散步"], companion: "朋友" },
+            { label: "亲子轻松", preferences: ["亲子互动", "自然风景"], companion: "家庭" }
+        ];
+
+        const destinations = [
+            {
+                id: "anji",
+                name: "安吉竹海轻度假",
+                durationLabel: "2天1晚",
+                budget: "中等",
+                themes: ["自然风景", "轻度徒步", "拍照出片"],
+                companion: ["情侣", "朋友", "家庭"],
+                travelModes: ["自驾", "高铁"],
+                hook: "竹海、咖啡馆和山野民宿，一趟把周末节奏慢下来。",
+                highlights: ["山野景观完整", "适合轻徒步和拍照", "整体移动距离可控"],
+                overview: "适合周末逃离城市的轻度假路线，重点是风景密度高、体力负担小、拍照氛围好。",
+                notices: ["雨天竹海路面会偏湿滑", "热门民宿和观景位建议提前预订", "午后上山的人流会明显增加"],
+                reminders: {
+                    openHours: "竹海与观景点建议 09:00 前后进入，部分山野咖啡店 10:00 后营业。",
+                    reservation: "热门民宿、山野咖啡与周末停车位建议提前锁定。",
+                    departure: "如果自驾，建议周六 07:30 前出发以避开高架拥堵。"
+                },
+                spots: [
+                    { id: "anji-1", name: "中国大竹海", view: "早段上山看竹海层次，走主观景步道即可。", stay: 1.6, note: "核心景观点集中，适合开场进入状态。", tags: ["自然", "拍照"] },
+                    { id: "anji-2", name: "山野咖啡馆", view: "中午安排一段停留，兼顾休息和出片。", stay: 1.2, note: "适合情侣或朋友聊天放空。", tags: ["休息", "出片"] },
+                    { id: "anji-3", name: "云上草坪", view: "看远景、发呆和拍照，节奏可以放慢。", stay: 1.1, note: "风大时体感偏凉。", tags: ["景观", "慢节奏"] },
+                    { id: "anji-4", name: "民宿晚餐时段", view: "把夜晚留给本地菜和院子时间。", stay: 1.5, note: "更适合 2 天 1 夜路线收尾。", tags: ["美食", "住宿"] }
+                ]
+            },
+            {
+                id: "suzhou",
+                name: "苏州园林运河漫游",
+                durationLabel: "1天",
+                budget: "中等",
+                themes: ["城市漫游", "美食散步", "文化博物"],
+                companion: ["情侣", "朋友", "家庭"],
+                travelModes: ["高铁", "公共交通"],
+                hook: "一天就能成立的精致周末，园林、街巷和夜色都不费脑。",
+                highlights: ["适合高铁快进快出", "路线成熟不容易踩坑", "吃逛拍节奏自然"],
+                overview: "适合想在有限时间里快速获得完整体验的用户，从园林到平江路再到运河夜色，信息负担低。",
+                notices: ["热门园林周末排队明显", "平江路中午后客流增多", "夜游船班次需看当天安排"],
+                reminders: {
+                    openHours: "园林多为 07:30 至 17:00，夜游项目需单独确认。",
+                    reservation: "拙政园、苏博等热门点位建议提前预约。",
+                    departure: "高铁建议预留 45 分钟进站时间，返程票优先提前锁定。"
+                },
+                spots: [
+                    { id: "suzhou-1", name: "拙政园或留园", view: "用一个经典园林建立当天的美感基调。", stay: 1.8, note: "优先早到，拥挤感会小很多。", tags: ["园林", "经典"] },
+                    { id: "suzhou-2", name: "苏州博物馆片区", view: "建筑和展陈都轻量，适合作为上午过渡。", stay: 1.2, note: "需关注预约时段。", tags: ["展览", "建筑"] },
+                    { id: "suzhou-3", name: "平江路", view: "下午把时间交给街巷慢逛和小吃。", stay: 1.6, note: "适合低输入成本的自然逛法。", tags: ["街巷", "美食"] },
+                    { id: "suzhou-4", name: "运河夜色", view: "如果不赶返程，晚间加一个轻夜游收尾。", stay: 1.1, note: "也可替换成一顿本帮菜。", tags: ["夜游", "松弛"] }
+                ]
+            },
+            {
+                id: "moganshan",
+                name: "莫干山慢生活周末",
+                durationLabel: "2天1晚",
+                budget: "偏高",
+                themes: ["自然风景", "慢节奏", "拍照出片"],
+                companion: ["情侣", "朋友"],
+                travelModes: ["自驾"],
+                hook: "适合想换空气和节奏的人，把时间留给山路、民宿和发呆。",
+                highlights: ["住宿体验是重点", "适合少点位慢玩", "环境品质感稳定"],
+                overview: "不是拼景点数量的路线，而是用少量点位构成一个恢复精力的周末。",
+                notices: ["节假日山路车流较大", "高品质民宿提前一周更稳妥", "夜间温差相对明显"],
+                reminders: {
+                    openHours: "山间店铺和咖啡馆多数 10:00 后逐步营业。",
+                    reservation: "民宿、餐厅和热门观景咖啡建议提前预订。",
+                    departure: "自驾可避开周五晚高峰，改为周六清晨出发。"
+                },
+                spots: [
+                    { id: "mogan-1", name: "庾村街区", view: "先在山下切换状态，喝杯咖啡再上山。", stay: 1.1, note: "适合当作缓冲点。", tags: ["咖啡", "街区"] },
+                    { id: "mogan-2", name: "观景山路", view: "挑一段最舒适的山路慢慢开或慢慢走。", stay: 1.3, note: "重在过程，不需要硬刷点位。", tags: ["风景", "轻徒步"] },
+                    { id: "mogan-3", name: "山间民宿", view: "把长一点的停留留给院子、茶和夕阳。", stay: 1.7, note: "适合作为情绪价值主场。", tags: ["住宿", "慢节奏"] },
+                    { id: "mogan-4", name: "次日上午自然步道", view: "用一小段步道完成收尾，不赶路。", stay: 1.2, note: "晴天体验更好。", tags: ["步道", "收尾"] }
+                ]
+            },
+            {
+                id: "zhoushan",
+                name: "舟山海边放空线",
+                durationLabel: "2天1晚",
+                budget: "中等",
+                themes: ["海边放松", "拍照出片", "美食散步"],
+                companion: ["情侣", "朋友", "家庭"],
+                travelModes: ["自驾"],
+                hook: "海风、海鲜和傍晚散步是这条线的核心，不用塞满日程。",
+                highlights: ["海边情绪价值强", "适合 2 天 1 夜", "晚间体验完整"],
+                overview: "如果你想要的是显著的周末切换感，海边路线通常比城市更有效。",
+                notices: ["天气和风力会明显影响海边体感", "热门沙滩和海鲜店晚间排队", "岛上交通高峰需要预留时间"],
+                reminders: {
+                    openHours: "海滨步道全天开放，部分打卡点 09:00 后更适合拍照。",
+                    reservation: "周末海景房与热门海鲜餐厅建议提前预约。",
+                    departure: "跨海路段建议提前查看拥堵和天气预警。"
+                },
+                spots: [
+                    { id: "zs-1", name: "海滨步道", view: "先用一段散步把旅行感拉起来。", stay: 1.2, note: "傍晚光线最好。", tags: ["海边", "散步"] },
+                    { id: "zs-2", name: "观景平台", view: "拍照和看海是主要任务，不需要停太久。", stay: 0.9, note: "注意防风。", tags: ["出片", "海景"] },
+                    { id: "zs-3", name: "海鲜晚餐", view: "把预算集中在一顿体验稳定的海鲜餐。", stay: 1.4, note: "建议提前选店。", tags: ["美食", "夜晚"] },
+                    { id: "zs-4", name: "海边早餐或早市", view: "第二天早上加一个轻量收尾。", stay: 0.8, note: "更适合家庭和朋友同游。", tags: ["早晨", "本地感"] }
+                ]
+            },
+            {
+                id: "nanjing",
+                name: "南京展览夜游线",
+                durationLabel: "2天1晚",
+                budget: "中等",
+                themes: ["城市漫游", "文化博物", "夜游氛围"],
+                companion: ["情侣", "朋友"],
+                travelModes: ["高铁"],
+                hook: "内容密度高但不乱，适合想在周末获得一点文化和夜色的人。",
+                highlights: ["高铁便利", "路线组合灵活", "夜游收尾记忆点强"],
+                overview: "展馆、街区和夜游拼起来刚好是一份完整又不过载的短途计划。",
+                notices: ["热门展馆预约波动较大", "市区周末出行需预留打车时间", "晚上景点拍照队列可能较长"],
+                reminders: {
+                    openHours: "展馆一般 09:00 至 17:00，部分闭馆日需要避开。",
+                    reservation: "热门展馆和沉浸式夜游需看票务情况。",
+                    departure: "高铁往返均建议锁票，晚间返程要考虑换乘缓冲。"
+                },
+                spots: [
+                    { id: "nj-1", name: "美术馆或展览馆", view: "上午安排一场高质量展览，信息密度够但不累。", stay: 1.5, note: "预约成功的馆优先排前。", tags: ["展览", "室内"] },
+                    { id: "nj-2", name: "历史街区漫游", view: "把午后交给街巷和本地小吃。", stay: 1.5, note: "适合自然逛法。", tags: ["街区", "美食"] },
+                    { id: "nj-3", name: "秦淮夜色", view: "夜晚的氛围价值高，适合收尾。", stay: 1.4, note: "晚间人多，尽量错峰。", tags: ["夜游", "氛围"] },
+                    { id: "nj-4", name: "第二天慢早餐", view: "用轻量安排留出返程弹性。", stay: 0.8, note: "避免最后一天过度塞行程。", tags: ["返程", "轻松"] }
+                ]
+            },
+            {
+                id: "qiandaohu",
+                name: "千岛湖骑行湖景线",
+                durationLabel: "2天1晚",
+                budget: "中等",
+                themes: ["自然风景", "骑行运动", "轻度徒步"],
+                companion: ["朋友", "情侣", "家庭"],
+                travelModes: ["自驾", "高铁"],
+                hook: "适合想动一点又不想太累的人，湖景和骑行天然有周末感。",
+                highlights: ["动静平衡", "晴天表现非常好", "路线可裁剪"],
+                overview: "一条兼顾户外感与舒适度的短途路线，对朋友同游尤其友好。",
+                notices: ["晴雨对体验影响较大", "节假日租车和骑行点会紧张", "中午时段紫外线较强"],
+                reminders: {
+                    openHours: "骑行点和码头多在 08:30 后逐步开放。",
+                    reservation: "骑行装备、景观餐厅和临湖房型建议提前确认。",
+                    departure: "如果高铁前往，需要提前规划站点到景区的接驳。"
+                },
+                spots: [
+                    { id: "qdh-1", name: "环湖骑行段", view: "选择最舒服的一段环湖路线，不追求全部完成。", stay: 1.5, note: "以体验为主。", tags: ["骑行", "湖景"] },
+                    { id: "qdh-2", name: "临湖午餐", view: "把午餐安排在景观好的位置。", stay: 1.1, note: "午后可自然休息。", tags: ["美食", "湖景"] },
+                    { id: "qdh-3", name: "观景平台", view: "用一个高点完成湖景记忆。", stay: 0.9, note: "晴天更容易出片。", tags: ["拍照", "风景"] },
+                    { id: "qdh-4", name: "次日轻松散步", view: "第二天保留轻量活动和返程余量。", stay: 0.8, note: "适合家庭调整节奏。", tags: ["轻松", "收尾"] }
+                ]
+            }
+        ];
+
+        const state = {
+            screen: "home",
+            form: {
+                departure: "上海",
+                date: getDefaultDate(),
+                duration: "2天1晚",
+                travelMode: "高铁",
+                companion: "情侣",
+                preferences: ["自然风景", "美食散步"],
+                budget: "中等",
+                notes: "不想太赶，优先轻松、好拍、信息清晰的路线。",
+                manualDestination: ""
+            },
+            recommendationBatch: 0,
+            recommendations: [],
+            selectedRecommendationId: "",
+            selectedRecommendation: null,
+            guideSpots: [],
+            pace: "适中",
+            itinerary: null,
+            savedPlans: loadJSON(STORAGE_KEYS.plans, []),
+            sharedPlans: loadJSON(STORAGE_KEYS.shares, {}),
+            sharePayload: null,
+            refineOpen: false,
+            refineText: "",
+            toast: "",
+            sharedView: null,
+            isReadonlyShare: false
+        };
+
+        const app = document.getElementById("app");
+
+        function getDefaultDate() {
+            const now = new Date();
+            now.setDate(now.getDate() + 5);
+            return now.toISOString().split("T")[0];
+        }
+
+        function loadJSON(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function saveJSON(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function uniq(values) {
+            return Array.from(new Set(values));
+        }
+
+        function setScreen(screen) {
+            state.screen = screen;
+            if (screen !== "share") {
+                state.isReadonlyShare = false;
+                state.sharedView = null;
+                if (location.hash.startsWith("#share-")) {
+                    history.replaceState(null, "", location.pathname + location.search);
+                }
+            }
+            render();
+        }
+
+        function showToast(message) {
+            state.toast = message;
+            render();
+            window.clearTimeout(showToast.timer);
+            showToast.timer = window.setTimeout(() => {
+                state.toast = "";
+                render();
+            }, 1800);
+        }
+
+        function formatDateCN(dateString) {
+            if (!dateString) {
+                return "待定";
+            }
+            const date = new Date(dateString + "T00:00:00");
+            const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+            return `${date.getMonth() + 1}月${date.getDate()}日 ${weekdays[date.getDay()]}`;
+        }
+
+        function getDurationDays(duration) {
+            if (duration === "1天") return 1;
+            if (duration === "3天2晚") return 3;
+            return 2;
+        }
+
+        function rotateList(list, count, batch) {
+            if (list.length <= count) return list.slice(0, count);
+            const start = (batch * 2) % list.length;
+            const rotated = list.slice(start).concat(list.slice(0, start));
+            return rotated.slice(0, count);
+        }
+
+        function normalizeFormNotes() {
+            return [state.form.notes, state.refineText].filter(Boolean).join("；");
+        }
+
+        function buildCustomDestination(name) {
+            const pickedThemes = state.form.preferences.length ? state.form.preferences : ["城市漫游", "美食散步"];
+            return {
+                id: `custom-${name}`,
+                name,
+                durationLabel: state.form.duration,
+                budget: state.form.budget,
+                themes: uniq(pickedThemes.concat(state.form.travelMode === "自驾" ? ["灵活移动"] : ["轻交通"])),
+                companion: [state.form.companion],
+                travelModes: [state.form.travelMode],
+                hook: `你已经明确想去 ${name}，系统会优先把精力放在筛清路线和减少临场决策。`,
+                highlights: ["直接围绕明确目标展开", "减少前期信息搜索成本", "更适合快速落成可执行计划"],
+                overview: `${name} 将作为本次出游核心目标，先给出稳定可执行的基础路线，再允许你在攻略页轻量调整点位。`,
+                notices: ["核心景点的开放时间和预约方式需要重点确认", "如果是热门城市或景区，午后客流通常更高", "建议把返程和第一站之间预留足够缓冲"],
+                reminders: {
+                    openHours: `请优先确认 ${name} 主要景点的营业时间，避免扑空。`,
+                    reservation: `如涉及热门门票、展馆或餐厅，建议在出发前完成预约。`,
+                    departure: `${state.form.departure} 出发建议至少预留 30 至 60 分钟交通缓冲。`
+                },
+                spots: [
+                    { id: `${name}-1`, name: `${name} 核心打卡点`, view: "先抓住最具代表性的地方，快速建立这趟旅行的主记忆。", stay: 1.4, note: "建议优先安排在当天早段。", tags: ["核心", "必看"] },
+                    { id: `${name}-2`, name: `${name} 高评分慢逛片区`, view: "留给轻松散步、拍照和补充体验，不做过度堆叠。", stay: 1.2, note: "适合自由调整停留时长。", tags: ["慢逛", "自由"] },
+                    { id: `${name}-3`, name: `${name} 本地餐饮体验`, view: "用一顿目的明确的餐食完成体验闭环。", stay: 1.1, note: "优先选高确定性的店。", tags: ["美食", "稳定"] },
+                    { id: `${name}-4`, name: `${name} 返程前收尾点`, view: "保留一个轻量节点，兼顾收尾和返程弹性。", stay: 0.8, note: "如果时间紧，可在攻略页直接删掉。", tags: ["收尾", "弹性"] }
+                ]
+            };
+        }
+
+        function getDestinationScore(destination) {
+            let score = 0;
+            state.form.preferences.forEach((pref) => {
+                if (destination.themes.includes(pref)) score += 9;
+            });
+            if (destination.budget === state.form.budget) score += 7;
+            if (destination.durationLabel === state.form.duration) score += 6;
+            if (destination.companion.includes(state.form.companion)) score += 6;
+            if (destination.travelModes.includes(state.form.travelMode)) score += 6;
+            if (normalizeFormNotes().includes("轻松") && destination.themes.includes("慢节奏")) score += 4;
+            if (normalizeFormNotes().includes("拍") && destination.themes.includes("拍照出片")) score += 4;
+            if (normalizeFormNotes().includes("吃") && destination.themes.includes("美食散步")) score += 3;
+            if (state.form.departure.includes("上海") && ["suzhou", "anji", "moganshan"].includes(destination.id)) score += 3;
+            return score;
+        }
+
+        function buildReason(destination) {
+            const reasonParts = [];
+            reasonParts.push(`${state.form.departure} 出发做 ${state.form.duration} 更顺手`);
+            if (destination.travelModes.includes(state.form.travelMode)) {
+                reasonParts.push(`${state.form.travelMode} 可达性更稳定`);
+            }
+            if (destination.companion.includes(state.form.companion)) {
+                reasonParts.push(`适合 ${state.form.companion} 同行`);
+            }
+            return reasonParts.join("，");
+        }
+
+        function prepareRecommendations() {
+            let pool = destinations.slice();
+            if (state.form.manualDestination.trim()) {
+                const keyword = state.form.manualDestination.trim();
+                const existing = pool.find((item) => item.name.includes(keyword));
+                const manual = existing || buildCustomDestination(keyword);
+                pool = [manual].concat(pool.filter((item) => item.id !== manual.id));
+            }
+
+            const scored = pool
+                .map((item) => ({ ...item, score: getDestinationScore(item), reason: buildReason(item) }))
+                .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "zh-CN"));
+
+            const candidates = rotateList(scored, 5, state.recommendationBatch);
+            state.recommendations = candidates;
+            state.selectedRecommendationId = candidates[0] ? candidates[0].id : "";
+            state.selectedRecommendation = candidates[0] || null;
+            state.refineOpen = false;
+            state.refineText = "";
+        }
+
+        function getSelectedRecommendation() {
+            return state.recommendations.find((item) => item.id === state.selectedRecommendationId) || state.selectedRecommendation;
+        }
+
+        function initializeGuide() {
+            const selected = getSelectedRecommendation();
+            if (!selected) return;
+            state.selectedRecommendation = selected;
+            state.guideSpots = selected.spots.map((spot, index) => ({
+                ...spot,
+                must: index === 0,
+                removed: false
+            }));
+            state.pace = "适中";
+        }
+
+        function adjustStay(base, pace) {
+            if (pace === "轻松") return base + 0.4;
+            if (pace === "紧凑") return Math.max(0.6, base - 0.25);
+            return base;
+        }
+
+        function pad(number) {
+            return String(number).padStart(2, "0");
+        }
+
+        function addHours(time, hours) {
+            const parts = time.split(":").map(Number);
+            const minutes = parts[0] * 60 + parts[1] + Math.round(hours * 60);
+            const hour = Math.floor(minutes / 60);
+            const minute = minutes % 60;
+            return `${pad(hour)}:${pad(minute)}`;
+        }
+
+        function formatHours(hours) {
+            if (hours < 1) return `${Math.round(hours * 60)} 分钟`;
+            const full = Math.floor(hours);
+            const rest = Math.round((hours - full) * 60);
+            if (!rest) return `${full} 小时`;
+            return `${full} 小时 ${rest} 分钟`;
+        }
+
+        function getWeatherHint(dateString) {
+            if (!dateString) return "出发前 24 小时再确认天气，必要时调整户外停留顺序。";
+            const month = new Date(dateString + "T00:00:00").getMonth() + 1;
+            if ([12, 1, 2].includes(month)) return "体感可能偏冷，早晚温差更明显，外套建议随身带。";
+            if ([6, 7, 8].includes(month)) return "注意高温和午后阵雨，户外段建议放在上午或傍晚。";
+            if ([3, 4, 5].includes(month)) return "春季适合出游，但也要留意临时风雨变化。";
+            return "秋季整体舒适，早晚温差和防晒仍然需要关注。";
+        }
+
+        function generateItinerary() {
+            const recommendation = state.selectedRecommendation || getSelectedRecommendation();
+            if (!recommendation) return;
+            const activeSpots = state.guideSpots.filter((spot) => !spot.removed);
+            const sortedSpots = activeSpots.slice().sort((a, b) => Number(b.must) - Number(a.must));
+            const days = getDurationDays(state.form.duration);
+            const perDay = Math.max(1, Math.ceil(sortedSpots.length / days));
+            const timeline = [];
+            const travelGap = state.pace === "紧凑" ? 0.35 : state.pace === "轻松" ? 0.65 : 0.5;
+
+            for (let dayIndex = 0; dayIndex < days; dayIndex += 1) {
+                const dayLabel = `Day ${dayIndex + 1}`;
+                const daySpots = sortedSpots.slice(dayIndex * perDay, (dayIndex + 1) * perDay);
+                if (!daySpots.length) continue;
+
+                let currentTime = dayIndex === 0 ? (state.form.travelMode === "自驾" ? "09:00" : "09:30") : "09:30";
+                if (dayIndex === 0) {
+                    const arriveTime = addHours(currentTime, 1.2);
+                    timeline.push({
+                        dayLabel,
+                        time: `${currentTime} - ${arriveTime}`,
+                        place: `${state.form.departure} 出发`,
+                        activity: `前往 ${recommendation.name}，把路上的决策压缩到最少。`,
+                        stay: "约 1 小时 10 分",
+                        transit: state.form.travelMode === "自驾" ? "建议提前查看高峰拥堵，尽量错峰出发。" : `${state.form.travelMode} 到达后接驳到第一站。`
+                    });
+                    currentTime = addHours(arriveTime, 0.35);
+                }
+
+                daySpots.forEach((spot, index) => {
+                    const stayHours = adjustStay(spot.stay, state.pace);
+                    const endTime = addHours(currentTime, stayHours);
+                    timeline.push({
+                        dayLabel,
+                        time: `${currentTime} - ${endTime}`,
+                        place: spot.name,
+                        activity: `${spot.view}${spot.must ? " 这是本次优先保留的核心点位。" : ""}`,
+                        stay: `建议停留 ${formatHours(stayHours)}`,
+                        transit: index === 0 && dayIndex > 0 ? "建议从住宿点或早餐点直接前往。" : (state.form.travelMode === "公共交通" ? "地铁 / 打车切换更稳妥。" : "相邻点位之间按短驳或步行处理即可。")
+                    });
+                    currentTime = addHours(endTime, travelGap);
+                });
+
+                if (dayIndex < days - 1) {
+                    const endTime = addHours(currentTime, 1.4);
+                    timeline.push({
+                        dayLabel,
+                        time: `${currentTime} - ${endTime}`,
+                        place: "晚餐与休息",
+                        activity: "把剩余体力留给晚餐和住宿，不再额外塞点位。",
+                        stay: "建议停留 1 小时 25 分",
+                        transit: "晚间以就近为主，降低切换成本。"
+                    });
+                }
+            }
+
+            const reminders = [
+                { title: "天气", detail: getWeatherHint(state.form.date) },
+                { title: "开放时间", detail: recommendation.reminders.openHours },
+                { title: "预约 / 购票", detail: recommendation.reminders.reservation },
+                { title: "关键出发提醒", detail: recommendation.reminders.departure }
+            ];
+
+            state.itinerary = {
+                destination: recommendation.name,
+                summary: `${state.form.duration} · ${state.pace}节奏 · ${sortedSpots.length} 个点位`,
+                timeline,
+                reminders,
+                generatedAt: new Date().toISOString(),
+                activeSpotCount: sortedSpots.length
+            };
+        }
+
+        function buildSnapshot(shareCode) {
+            return {
+                id: `plan-${Date.now()}`,
+                shareCode: shareCode || "",
+                savedAt: new Date().toISOString(),
+                form: { ...state.form },
+                pace: state.pace,
+                destination: state.selectedRecommendation ? state.selectedRecommendation.name : "",
+                recommendation: state.selectedRecommendation,
+                guideSpots: state.guideSpots,
+                itinerary: state.itinerary
+            };
+        }
+
+        function savePlan() {
+            if (!state.itinerary) generateItinerary();
+            const snapshot = buildSnapshot(state.sharePayload ? state.sharePayload.code : "");
+            const plans = [snapshot].concat(state.savedPlans.filter((item) => item.id !== snapshot.id)).slice(0, 6);
+            state.savedPlans = plans;
+            saveJSON(STORAGE_KEYS.plans, plans);
+            showToast("计划已保存到首页最近计划");
+        }
+
+        function createShare() {
+            if (!state.itinerary) generateItinerary();
+            const code = `wq${Date.now().toString(36).slice(-6)}`;
+            const snapshot = buildSnapshot(code);
+            state.sharePayload = {
+                code,
+                url: `${location.origin}${location.pathname}#share-${code}`,
+                snapshot
+            };
+            state.sharedPlans[code] = snapshot;
+            saveJSON(STORAGE_KEYS.shares, state.sharedPlans);
+            location.hash = `share-${code}`;
+            state.sharedView = snapshot;
+            state.screen = "share";
+            state.isReadonlyShare = false;
+            render();
+        }
+
+        function serializeShareText(plan) {
+            const lines = [
+                `周末去哪 · ${plan.destination}`,
+                `${formatDateCN(plan.form.date)} · ${plan.form.duration} · ${plan.pace}节奏`,
+                "",
+                "行程："
+            ];
+            plan.itinerary.timeline.forEach((item) => {
+                lines.push(`${item.dayLabel} ${item.time} ${item.place}`);
+                lines.push(`- ${item.activity}`);
+            });
+            lines.push("", "提醒：");
+            plan.itinerary.reminders.forEach((item) => {
+                lines.push(`- ${item.title}：${item.detail}`);
+            });
+            return lines.join("\n");
+        }
+
+        function handleShareHash() {
+            if (!location.hash.startsWith("#share-")) return false;
+            const code = location.hash.replace("#share-", "");
+            const shared = state.sharedPlans[code] || loadJSON(STORAGE_KEYS.shares, {})[code];
+            if (!shared) return false;
+            state.sharedView = shared;
+            state.screen = "share";
+            state.isReadonlyShare = true;
+            render();
+            return true;
+        }
+
+        function openRecent(id) {
+            const plan = state.savedPlans.find((item) => item.id === id);
+            if (!plan) return;
+            state.form = { ...plan.form };
+            state.pace = plan.pace;
+            state.selectedRecommendation = plan.recommendation;
+            state.selectedRecommendationId = plan.recommendation ? plan.recommendation.id : "";
+            state.guideSpots = plan.guideSpots || [];
+            state.itinerary = plan.itinerary;
+            state.sharePayload = plan.shareCode ? {
+                code: plan.shareCode,
+                url: `${location.origin}${location.pathname}#share-${plan.shareCode}`,
+                snapshot: plan
+            } : null;
+            setScreen("itinerary");
+        }
+
+        function renderChoiceChips(field, options, multi) {
+            const selected = state.form[field];
+            return `<div class="chip-row">${options.map((option) => {
+                const active = multi ? selected.includes(option) : selected === option;
+                return `<button class="choice-chip${active ? " active" : ""}" data-action="${multi ? "toggle-pref" : "set-field"}" data-field="${field}" data-value="${escapeHtml(option)}">${escapeHtml(option)}</button>`;
+            }).join("")}</div>`;
+        }
+
+        function renderTopbar(title, subtitle, backAction, stepText) {
+            return `
+                <div class="topbar">
+                    <div class="topbar-left">
+                        <button class="back-btn" data-action="${backAction}">&#8592;</button>
+                        <div>
+                            <div class="step-chip">${escapeHtml(stepText)}</div>
+                        </div>
+                    </div>
+                    <button class="ghost-btn" data-action="go-home">&#8962;</button>
+                </div>
+                <div>
+                    <h1 class="page-title">${escapeHtml(title)}</h1>
+                    <p class="page-subtitle">${escapeHtml(subtitle)}</p>
+                </div>
+            `;
+        }
+
+        function renderHome() {
+            return `
+                <div class="screen">
+                    <section class="hero">
+                        <div class="eyebrow">AI 周末短途规划</div>
+                        <h1>周末想出去，<br>先给你答案。</h1>
+                        <p>把找灵感、筛攻略、排时间线和提醒分享，压缩成一个移动端流程。少一点搜索，多一点出发。</p>
+                    </section>
+
+                    <section class="section stack">
+                        <div class="summary-card">
+                            <div class="section-note">MVP 工作方式</div>
+                            <div class="tag-row">
+                                <span class="soft-chip">3~5 个候选</span>
+                                <span class="soft-chip">结构化攻略</span>
+                                <span class="soft-chip">一键生成行程</span>
+                            </div>
+                            <div class="summary-grid">
+                                <div class="metric">
+                                    <div class="metric-label">输入成本</div>
+                                    <div class="metric-value">少量选择 + 补充一句</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">输出结果</div>
+                                    <div class="metric-value">可执行时间线</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">人工干预</div>
+                                    <div class="metric-value">换一批 / 必去 / 删除</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">轻量灵感</h2>
+                            <div class="section-note">点一下自动带入偏好</div>
+                        </div>
+                        <div class="chip-row">
+                            ${inspirations.map((item) => `<button class="choice-chip" data-action="apply-inspiration" data-label="${escapeHtml(item.label)}">${escapeHtml(item.label)}</button>`).join("")}
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">最近计划</h2>
+                            <div class="section-note">可直接继续查看</div>
+                        </div>
+                        <div class="stack">
+                            ${state.savedPlans.length ? state.savedPlans.map((plan) => `
+                                <button class="card recent-card" data-action="open-recent" data-id="${escapeHtml(plan.id)}">
+                                    <p class="plan-title">${escapeHtml(plan.destination || "未命名计划")}</p>
+                                    <p class="plan-meta">${escapeHtml(formatDateCN(plan.form.date))} · ${escapeHtml(plan.form.duration)} · ${escapeHtml(plan.pace)}节奏</p>
+                                    <p class="plan-meta">${escapeHtml(plan.itinerary ? plan.itinerary.summary : "已保存的行程计划")}</p>
+                                </button>
+                            `).join("") : `<div class="empty">还没有最近计划。先用一次推荐流程，首页就会保留你最近保存的出游方案。</div>`}
+                        </div>
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="start-planning">开始规划</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function renderPlan() {
+            return `
+                <div class="screen">
+                    ${renderTopbar("新建计划", "只收集必要条件，先把选择变少。", "go-home", "第 1 步 / 输入条件")}
+
+                    <section class="section stack">
+                        <div class="card card-strong">
+                            <label class="input-label">出发地</label>
+                            <input class="text-input" name="departure" value="${escapeHtml(state.form.departure)}" placeholder="例如：上海、杭州、南京">
+                        </div>
+                        <div class="inline-grid">
+                            <div class="card card-strong">
+                                <label class="input-label">日期</label>
+                                <input class="text-input" type="date" name="date" value="${escapeHtml(state.form.date)}">
+                            </div>
+                            <div class="card card-strong">
+                                <label class="input-label">时长</label>
+                                ${renderChoiceChips("duration", ["1天", "2天1晚", "3天2晚"], false)}
+                            </div>
+                        </div>
+                        <div class="card">
+                            <label class="input-label">出行方式</label>
+                            ${renderChoiceChips("travelMode", ["高铁", "自驾", "公共交通"], false)}
+                        </div>
+                        <div class="card">
+                            <label class="input-label">同行类型</label>
+                            ${renderChoiceChips("companion", ["情侣", "朋友", "家庭", "独自"], false)}
+                        </div>
+                        <div class="card">
+                            <label class="input-label">玩法偏好</label>
+                            ${renderChoiceChips("preferences", ["自然风景", "城市漫游", "美食散步", "文化博物", "海边放松", "轻度徒步", "拍照出片", "亲子互动"], true)}
+                        </div>
+                        <div class="card">
+                            <label class="input-label">预算</label>
+                            ${renderChoiceChips("budget", ["经济", "中等", "偏高"], false)}
+                        </div>
+                        <div class="card card-strong">
+                            <label class="input-label">我已经想好去哪了（选填）</label>
+                            <input class="text-input" name="manualDestination" value="${escapeHtml(state.form.manualDestination)}" placeholder="例如：苏州、莫干山、阿那亚">
+                            <p class="muted" style="margin-top:10px; font-size: 12px;">填了明确目标后，系统会优先围绕这个目的地生成推荐和后续攻略。</p>
+                        </div>
+                        <div class="card card-strong">
+                            <label class="input-label">补充要求</label>
+                            <textarea class="text-area" name="notes" placeholder="例如：不想太赶、想带娃、优先好吃和好拍">${escapeHtml(state.form.notes)}</textarea>
+                        </div>
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="submit-plan" ${!state.form.departure || !state.form.date ? "disabled" : ""}>帮我推荐去处</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function renderRecommendations() {
+            const selected = getSelectedRecommendation();
+            return `
+                <div class="screen">
+                    ${renderTopbar("推荐结果", "先帮你收窄选择，再进入可执行层。", "back-to-plan", "第 2 步 / 选目标")}
+
+                    <section class="section stack">
+                        <div class="summary-card">
+                            <div class="section-note">当前条件</div>
+                            <div class="tag-row">
+                                <span class="soft-chip">${escapeHtml(state.form.departure)}</span>
+                                <span class="soft-chip">${escapeHtml(formatDateCN(state.form.date))}</span>
+                                <span class="soft-chip">${escapeHtml(state.form.duration)}</span>
+                                <span class="soft-chip">${escapeHtml(state.form.travelMode)}</span>
+                                <span class="soft-chip">${escapeHtml(state.form.companion)}</span>
+                                <span class="soft-chip">${escapeHtml(state.form.budget)}</span>
+                            </div>
+                            <p class="muted" style="margin-top: 14px; color: rgba(255,255,255,0.74);">${escapeHtml(normalizeFormNotes() || "无额外要求")}</p>
+                        </div>
+
+                        <div class="secondary-actions">
+                            <button class="secondary-button" data-action="change-batch">换一批</button>
+                            <button class="secondary-button" data-action="toggle-refine">补充要求</button>
+                        </div>
+
+                        ${state.refineOpen ? `
+                            <div class="card card-strong">
+                                <label class="input-label">补充一句，我再重排推荐</label>
+                                <textarea class="text-area" name="refineText" placeholder="例如：更想住得好一点，或者不要徒步">${escapeHtml(state.refineText)}</textarea>
+                                <div class="secondary-actions">
+                                    <button class="secondary-button" data-action="apply-refine">重新推荐</button>
+                                </div>
+                            </div>
+                        ` : ""}
+
+                        <div class="stack">
+                            ${state.recommendations.map((item) => `
+                                <button class="card recommend-card${item.id === state.selectedRecommendationId ? " selected" : ""}" data-action="select-rec" data-id="${escapeHtml(item.id)}">
+                                    <div class="card-row">
+                                        <div>
+                                            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+                                            <p class="card-subtitle">${escapeHtml(item.hook)}</p>
+                                        </div>
+                                        <span class="radio-dot"></span>
+                                    </div>
+                                    <div class="tag-row">
+                                        <span class="tag">${escapeHtml(item.reason)}</span>
+                                        <span class="tag">${escapeHtml(item.durationLabel)}</span>
+                                        <span class="tag">${escapeHtml(item.budget)}</span>
+                                        <span class="tag">${escapeHtml(item.companion.join(" / "))}</span>
+                                    </div>
+                                    <ul class="list">
+                                        ${item.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("")}
+                                    </ul>
+                                </button>
+                            `).join("")}
+                        </div>
+
+                        ${selected ? `
+                            <div class="notice-box">
+                                <div class="section-title">已选方向</div>
+                                <p class="muted" style="margin-top: 8px;">${escapeHtml(selected.name)} · ${escapeHtml(selected.overview)}</p>
+                            </div>
+                        ` : ""}
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="open-guide" ${selected ? "" : "disabled"}>继续看攻略</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function renderGuide() {
+            const activeCount = state.guideSpots.filter((item) => !item.removed).length;
+            const selected = state.selectedRecommendation;
+            return `
+                <div class="screen">
+                    ${renderTopbar("攻略筛选", "只保留这次真的要去的点位。", "back-to-recommendations", "第 3 步 / 筛点位")}
+
+                    <section class="section stack">
+                        <div class="summary-card">
+                            <div class="section-note">目标概览</div>
+                            <h2 style="margin: 8px 0 0; font-size: 26px;">${escapeHtml(selected ? selected.name : "")}</h2>
+                            <p class="muted" style="margin-top: 12px; color: rgba(255,255,255,0.74);">${escapeHtml(selected ? selected.overview : "")}</p>
+                            <div class="tag-row">
+                                ${selected ? selected.themes.map((item) => `<span class="soft-chip">${escapeHtml(item)}</span>`).join("") : ""}
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-header">
+                                <h2 class="section-title">节奏切换</h2>
+                                <div class="section-note">会直接影响行程密度</div>
+                            </div>
+                            <div class="chip-row">
+                                ${["轻松", "适中", "紧凑"].map((item) => `<button class="choice-chip${state.pace === item ? " active" : ""}" data-action="set-pace" data-value="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("")}
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-header">
+                                <h2 class="section-title">注意事项</h2>
+                                <div class="section-note">先看关键限制</div>
+                            </div>
+                            <ul class="list">
+                                ${selected ? selected.notices.map((item) => `<li>${escapeHtml(item)}</li>`).join("") : ""}
+                            </ul>
+                        </div>
+
+                        <div class="section-header">
+                            <h2 class="section-title">推荐点位</h2>
+                            <div class="section-note">已保留 ${activeCount} 个</div>
+                        </div>
+                        <div class="stack">
+                            ${state.guideSpots.map((spot) => `
+                                <div class="card spot-card${spot.removed ? " removed" : ""}">
+                                    <div class="spot-head">
+                                        <div>
+                                            <h3 class="card-title" style="font-size: 18px;">${escapeHtml(spot.name)}</h3>
+                                            <p class="card-subtitle">${escapeHtml(spot.view)}</p>
+                                        </div>
+                                        <div class="badge${spot.must ? " must" : spot.removed ? " remove" : ""}">${spot.must ? "必去" : spot.removed ? "已删除" : `约 ${escapeHtml(formatHours(spot.stay))}`}</div>
+                                    </div>
+                                    <div class="spot-meta">
+                                        ${spot.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
+                                        <span class="tag">${escapeHtml(spot.note)}</span>
+                                    </div>
+                                    <div class="spot-actions">
+                                        <button class="mini-btn${spot.must ? " active" : ""}" data-action="toggle-must" data-id="${escapeHtml(spot.id)}">${spot.must ? "取消必去" : "标记必去"}</button>
+                                        <button class="mini-btn${spot.removed ? " active" : ""}" data-action="toggle-remove" data-id="${escapeHtml(spot.id)}">${spot.removed ? "恢复点位" : "删除点位"}</button>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="generate-itinerary" ${activeCount ? "" : "disabled"}>生成我的行程</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function renderItinerary() {
+            return `
+                <div class="screen">
+                    ${renderTopbar("行程结果", "先给你一份能直接执行和分享的安排。", "back-to-guide", "第 4 步 / 看行程")}
+
+                    <section class="section stack">
+                        <div class="summary-card">
+                            <div class="section-note">行程概览</div>
+                            <h2 style="margin: 8px 0 0; font-size: 28px;">${escapeHtml(state.itinerary ? state.itinerary.destination : "")}</h2>
+                            <p class="muted" style="margin-top: 12px; color: rgba(255,255,255,0.74);">${escapeHtml(state.itinerary ? state.itinerary.summary : "")}</p>
+                            <div class="summary-grid">
+                                <div class="metric">
+                                    <div class="metric-label">日期</div>
+                                    <div class="metric-value">${escapeHtml(formatDateCN(state.form.date))}</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">出发</div>
+                                    <div class="metric-value">${escapeHtml(state.form.departure)}</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">同行</div>
+                                    <div class="metric-value">${escapeHtml(state.form.companion)}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-header">
+                            <h2 class="section-title">时间线</h2>
+                            <button class="text-button" data-action="back-to-guide">返回调整</button>
+                        </div>
+                        <div class="timeline">
+                            ${state.itinerary ? state.itinerary.timeline.map((item) => `
+                                <div class="timeline-item">
+                                    <div class="timeline-day">${escapeHtml(item.dayLabel)}</div>
+                                    <div class="timeline-time">${escapeHtml(item.time)}</div>
+                                    <div class="timeline-title">${escapeHtml(item.place)}</div>
+                                    <div class="timeline-desc">${escapeHtml(item.activity)}</div>
+                                    <div class="timeline-extra" style="margin-top: 8px;">${escapeHtml(item.stay)} · ${escapeHtml(item.transit)}</div>
+                                </div>
+                            `).join("") : ""}
+                        </div>
+
+                        <div class="section-header">
+                            <h2 class="section-title">重要提醒</h2>
+                            <button class="text-button" data-action="save-plan">保存计划</button>
+                        </div>
+                        <div class="stack">
+                            ${state.itinerary ? state.itinerary.reminders.map((item) => `
+                                <div class="card reminder-card">
+                                    <p class="reminder-title">${escapeHtml(item.title)}</p>
+                                    <p class="reminder-detail">${escapeHtml(item.detail)}</p>
+                                </div>
+                            `).join("") : ""}
+                        </div>
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="share-plan">分享给同行人</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function renderShare() {
+            const plan = state.sharedView || (state.sharePayload ? state.sharePayload.snapshot : null);
+            if (!plan) {
+                return `
+                    <div class="screen">
+                        ${renderTopbar("分享查看", "当前没有可展示的分享内容。", "go-home", "分享页")}
+                        <div class="empty" style="margin-top: 28px;">先生成一份行程，再进入分享查看页。</div>
+                    </div>
+                `;
+            }
+
+            const shareUrl = plan.shareCode ? `${location.origin}${location.pathname}#share-${plan.shareCode}` : (state.sharePayload ? state.sharePayload.url : location.href);
+            return `
+                <div class="screen">
+                    ${renderTopbar("分享查看", state.isReadonlyShare ? "同行人可直接查看完整计划。" : "已生成一个可查看的分享页。", state.isReadonlyShare ? "go-home" : "back-to-itinerary", state.isReadonlyShare ? "只读分享页" : "第 5 步 / 分享" )}
+
+                    <section class="section stack">
+                        <div class="share-box">
+                            <div class="section-note">计划摘要</div>
+                            <h2 style="margin: 8px 0 0; font-size: 28px;">${escapeHtml(plan.destination)}</h2>
+                            <p class="muted" style="margin-top: 10px;">${escapeHtml(formatDateCN(plan.form.date))} · ${escapeHtml(plan.form.duration)} · ${escapeHtml(plan.pace)}节奏</p>
+                            <div class="tag-row">
+                                <span class="tag">${escapeHtml(plan.form.departure)} 出发</span>
+                                <span class="tag">${escapeHtml(plan.form.companion)} 同行</span>
+                                <span class="tag">${escapeHtml(plan.itinerary.summary)}</span>
+                            </div>
+                            ${!state.isReadonlyShare ? `
+                                <a class="share-link" href="${escapeHtml(shareUrl)}">${escapeHtml(shareUrl)}</a>
+                                <div class="secondary-actions">
+                                    <button class="secondary-button" data-action="copy-share">复制链接</button>
+                                    <button class="secondary-button" data-action="system-share">系统分享</button>
+                                </div>
+                            ` : ""}
+                        </div>
+
+                        <div class="section-header">
+                            <h2 class="section-title">行程时间线</h2>
+                            <div class="section-note">同行人一眼能看懂</div>
+                        </div>
+                        <div class="timeline">
+                            ${plan.itinerary.timeline.map((item) => `
+                                <div class="timeline-item">
+                                    <div class="timeline-day">${escapeHtml(item.dayLabel)}</div>
+                                    <div class="timeline-time">${escapeHtml(item.time)}</div>
+                                    <div class="timeline-title">${escapeHtml(item.place)}</div>
+                                    <div class="timeline-desc">${escapeHtml(item.activity)}</div>
+                                    <div class="timeline-extra" style="margin-top: 8px;">${escapeHtml(item.stay)} · ${escapeHtml(item.transit)}</div>
+                                </div>
+                            `).join("")}
+                        </div>
+
+                        <div class="section-header">
+                            <h2 class="section-title">重要提醒</h2>
+                            <div class="section-note">出发前重点确认</div>
+                        </div>
+                        <div class="stack">
+                            ${plan.itinerary.reminders.map((item) => `
+                                <div class="card reminder-card">
+                                    <p class="reminder-title">${escapeHtml(item.title)}</p>
+                                    <p class="reminder-detail">${escapeHtml(item.detail)}</p>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </section>
+
+                    <div class="floating-bar">
+                        <button class="primary-button" data-action="finish-share">完成</button>
+                    </div>
+                    ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+                </div>
+            `;
+        }
+
+        function render() {
+            if (state.screen === "home") app.innerHTML = renderHome();
+            if (state.screen === "plan") app.innerHTML = renderPlan();
+            if (state.screen === "recommendations") app.innerHTML = renderRecommendations();
+            if (state.screen === "guide") app.innerHTML = renderGuide();
+            if (state.screen === "itinerary") app.innerHTML = renderItinerary();
+            if (state.screen === "share") app.innerHTML = renderShare();
+        }
+
+        document.addEventListener("input", (event) => {
+            const target = event.target;
+            if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+            const { name, value } = target;
+            if (!name) return;
+            if (name in state.form) {
+                state.form[name] = value;
+            }
+            if (name === "refineText") {
+                state.refineText = value;
+            }
+        });
+
+        document.addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-action]");
+            if (!button) return;
+            const action = button.getAttribute("data-action");
+            const value = button.getAttribute("data-value") || "";
+            const field = button.getAttribute("data-field") || "";
+            const id = button.getAttribute("data-id") || "";
+            const label = button.getAttribute("data-label") || "";
+
+            if (action === "go-home") return setScreen("home");
+            if (action === "start-planning") return setScreen("plan");
+            if (action === "back-to-plan") return setScreen("plan");
+            if (action === "back-to-recommendations") return setScreen("recommendations");
+            if (action === "back-to-guide") return setScreen("guide");
+            if (action === "back-to-itinerary") return setScreen("itinerary");
+            if (action === "finish-share") return setScreen("home");
+
+            if (action === "set-field") {
+                state.form[field] = value;
+                return render();
+            }
+
+            if (action === "toggle-pref") {
+                const list = state.form.preferences.slice();
+                const index = list.indexOf(value);
+                if (index >= 0) {
+                    list.splice(index, 1);
+                } else {
+                    list.push(value);
+                }
+                state.form.preferences = list;
+                return render();
+            }
+
+            if (action === "apply-inspiration") {
+                const inspiration = inspirations.find((item) => item.label === label);
+                if (inspiration) {
+                    state.form.preferences = inspiration.preferences.slice();
+                    state.form.companion = inspiration.companion;
+                    state.form.notes = `优先 ${inspiration.label} 风格，不想做太多攻略功课。`;
+                }
+                return setScreen("plan");
+            }
+
+            if (action === "submit-plan") {
+                if (!state.form.departure || !state.form.date) {
+                    return showToast("请先补全出发地和日期");
+                }
+                state.recommendationBatch = 0;
+                prepareRecommendations();
+                return setScreen("recommendations");
+            }
+
+            if (action === "change-batch") {
+                state.recommendationBatch += 1;
+                prepareRecommendations();
+                return render();
+            }
+
+            if (action === "toggle-refine") {
+                state.refineOpen = !state.refineOpen;
+                return render();
+            }
+
+            if (action === "apply-refine") {
+                if (!state.refineText.trim()) {
+                    return showToast("先补充一句要求，再帮你重排");
+                }
+                state.form.notes = [state.form.notes, state.refineText].filter(Boolean).join("；");
+                state.recommendationBatch = 0;
+                prepareRecommendations();
+                showToast("已根据新要求更新候选");
+                return;
+            }
+
+            if (action === "select-rec") {
+                state.selectedRecommendationId = id;
+                state.selectedRecommendation = getSelectedRecommendation();
+                return render();
+            }
+
+            if (action === "open-guide") {
+                initializeGuide();
+                return setScreen("guide");
+            }
+
+            if (action === "set-pace") {
+                state.pace = value;
+                return render();
+            }
+
+            if (action === "toggle-must") {
+                state.guideSpots = state.guideSpots.map((spot) => spot.id === id ? { ...spot, must: !spot.must, removed: false } : spot);
+                return render();
+            }
+
+            if (action === "toggle-remove") {
+                state.guideSpots = state.guideSpots.map((spot) => spot.id === id ? { ...spot, removed: !spot.removed, must: spot.removed ? spot.must : false } : spot);
+                return render();
+            }
+
+            if (action === "generate-itinerary") {
+                generateItinerary();
+                return setScreen("itinerary");
+            }
+
+            if (action === "save-plan") {
+                savePlan();
+                return;
+            }
+
+            if (action === "share-plan") {
+                createShare();
+                return;
+            }
+
+            if (action === "copy-share") {
+                const plan = state.sharedView || (state.sharePayload ? state.sharePayload.snapshot : null);
+                const shareUrl = state.sharePayload ? state.sharePayload.url : location.href;
+                const text = `${serializeShareText(plan)}\n\n查看链接：${shareUrl}`;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast("分享内容已复制");
+                } catch (error) {
+                    showToast("复制失败，请手动复制链接");
+                }
+                return;
+            }
+
+            if (action === "system-share") {
+                const plan = state.sharedView || (state.sharePayload ? state.sharePayload.snapshot : null);
+                if (!navigator.share || !plan) {
+                    return showToast("当前环境不支持系统分享");
+                }
+                try {
+                    await navigator.share({
+                        title: `${plan.destination} · 周末去哪`,
+                        text: serializeShareText(plan),
+                        url: state.sharePayload ? state.sharePayload.url : location.href
+                    });
+                } catch (error) {
+                    // User cancel is expected.
+                }
+                return;
+            }
+
+            if (action === "open-recent") {
+                openRecent(id);
+                return;
+            }
+        });
+
+        window.addEventListener("hashchange", () => {
+            if (!handleShareHash() && state.screen === "share") {
+                setScreen("home");
+            }
+        });
+
+        if (!handleShareHash()) {
+            render();
         }
     </script>
 </body>

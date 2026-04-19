@@ -54,7 +54,7 @@ android {
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
             def buildType = variant.buildType.name
-            outputFileName = "welcome-app-${variant.versionName}-${buildType}.apk"
+            outputFileName = "weekend-planner-${variant.versionName}-${buildType}.apk"
         }
     }
 }
